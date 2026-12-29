@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/chem", "crates/solver", "crates/kernel", "crates/lab"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+# O fuzz e os cenários são numéricos: sem otimização os testes ficam ~20x mais lentos.
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
