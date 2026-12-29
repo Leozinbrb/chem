@@ -1,0 +1,11 @@
+[package]
+name = "lab"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chem = { path = "../chem" }
+kernel = { path = "../kernel" }
