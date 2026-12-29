@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Chem: bancada de química</title>
+<style>/*{{style.css}}*/</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Chem</h1>
+  <div class="transport" role="group" aria-label="Tempo">
+    <button id="play" class="icon" aria-label="Pausar"></button>
+    <div class="seg" id="speed" role="radiogroup" aria-label="Velocidade"></div>
+    <output id="clock" aria-label="Tempo simulado">0:00:00</output>
+    <span id="late" class="late" hidden>cálculo atrasado</span>
+  </div>
+  <div class="bar-end">
+    <button id="presets-open" class="btn" popovertarget="presets">Montagens<span class="long"> prontas</span></button>
+    <button id="reset" class="btn">Limpar<span class="long"> bancada</span></button>
+  </div>
+</header>
+<div id="presets" popover class="menu"></div>
+
+<nav class="switch" aria-label="Painel">
+  <button id="show-shelf" aria-pressed="true">Prateleira</button>
+  <button id="show-item" aria-pressed="false">Recipiente</button>
+</nav>
+
+<aside class="panel shelf" aria-label="Prateleira">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-glass" aria-controls="pane-glass" aria-selected="true">Vidraria</button>
+    <button role="tab" id="tab-solutions" aria-controls="pane-reagents" aria-selected="false">Soluções</button>
+    <button role="tab" id="tab-solids" aria-controls="pane-reagents" aria-selected="false">Sólidos</button>
+  </div>
+  <div id="pane-glass" class="pane" role="tabpanel" aria-labelledby="tab-glass">
+    <div class="glassware" id="glassware"></div>
+    <label class="field">Vidro
+      <select id="glass">
+        <option value="boro">Borossilicato, resiste a calor</option>
+        <option value="cal">Vidro comum</option>
+        <option value="quartzo">Quartzo</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="unbreakable"> Inquebrável</label>
+  </div>
+  <div id="pane-reagents" class="pane reagents" role="tabpanel" hidden>
+    <div class="elements" id="elements" role="group" aria-label="Filtrar por elemento"></div>
+    <ul class="list" id="reagents"></ul>
+    <form id="dose" class="dose" hidden></form>
+  </div>
+  <p class="warn-note">É um jogo: não use para decidir o que é seguro num laboratório de verdade.</p>
+</aside>
+
+<main class="bench">
+  <canvas id="scene" aria-label="Bancada. Use a lista de recipientes no painel para escolher pelo teclado."></canvas>
+  <div id="empty" class="empty" hidden>
+    <h2>Bancada vazia</h2>
+    <p>Escolha uma vidraria na prateleira e despeje uma solução nela. Ou abra uma montagem pronta e veja o que acontece.</p>
+    <button class="btn primary" popovertarget="presets">Ver montagens prontas</button>
+    <p class="small-only">É um jogo: não use para decidir o que é seguro num laboratório de verdade.</p>
+  </div>
+  <span id="fps" class="fps" hidden></span>
+  <button id="fit" class="btn fit" hidden>Enquadrar</button>
+  <ol id="log" class="log" aria-live="polite"></ol>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <div id="crash" class="crash" role="alertdialog" aria-labelledby="crash-title" hidden>
+    <h2 id="crash-title">O simulador parou</h2>
+    <p>Um erro interno interrompeu o cálculo, e esta bancada não pode continuar.</p>
+    <p class="detail" id="crash-detail"></p>
+    <button class="btn primary" id="crash-reset">Começar uma bancada nova</button>
+  </div>
+</main>
+
+<aside class="panel item" aria-label="Recipiente">
+  <label class="field picker">Recipiente
+    <select id="pick"></select>
+  </label>
+  <div id="none" class="none">
+    <p>Toque num recipiente da bancada para ver os instrumentos e os controles dele.</p>
+    <p>Arraste para o lado para mudar de lugar, e para cima para pôr num suporte.</p>
+  </div>
+  <div id="detail" hidden></div>
+</aside>
+<script type="text/plain" id="wasm">{{wasm}}</script>
+<script>
+{{scripts}}
+</script>
+</body>
+</html>
