@@ -1,0 +1,9 @@
+[package]
+name = "kernel"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chem = { path = "../chem" }
+solver = { path = "../solver" }
+
